@@ -68,10 +68,13 @@ jobs:
             "builtAt": "$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
           }
           EOF
+          cp artifacts/publish/wwwroot/version.json "artifacts/publish/wwwroot/version-$APP_VERSION.json"
           python3 - <<'PY'
           import json
           from pathlib import Path
           metadata = json.loads(Path("artifacts/publish/wwwroot/version.json").read_text(encoding="utf-8"))
+          versioned_metadata = json.loads(Path(f"artifacts/publish/wwwroot/version-{metadata['version']}.json").read_text(encoding="utf-8"))
+          assert versioned_metadata == metadata
           assert metadata["version"] == Path("VERSION").read_text(encoding="utf-8").strip()
           assert len(metadata["build"]) == 7 and metadata["run"].isdigit()
           PY
@@ -84,13 +87,15 @@ jobs:
               -e "s/__APP_VERSION__/$APP_VERSION/g" \
               -e "s/__BUILD_SHA__/$BUILD_SHA/g" \
               -e "s/__RUN_NUMBER__/$RUN_NUMBER/g" \
+              -e "s/__VERSION_METADATA_FILE__/version-$APP_VERSION.json/g" \
               "$PAGE"
-            if grep -Eq '__APP_VERSION__|__BUILD_SHA__|__RUN_NUMBER__' "$PAGE"; then
+            if grep -Eq '__APP_VERSION__|__BUILD_SHA__|__RUN_NUMBER__|__VERSION_METADATA_FILE__' "$PAGE"; then
               echo "Deployment metadata placeholder was not replaced in $PAGE"
               exit 1
             fi
             grep -Fq "id=\"appVersion\">$APP_VERSION</span>" "$PAGE"
             grep -Fq "id=\"appBuild\">$BUILD_SHA · Run $RUN_NUMBER</span>" "$PAGE"
+            grep -Fq "/Fit-Privacy-Cleaner/version-$APP_VERSION.json" "$PAGE"
           done
           echo "FIT Cleaner deployment: version=$APP_VERSION build=$BUILD_SHA run=$RUN_NUMBER"
       - name: Prepare local browser test site
@@ -166,9 +171,7 @@ jobs:
             local label="$2"
             local file="$RUNNER_TEMP/fit-cleaner-live-$label.html"
             local headers="$RUNNER_TEMP/fit-cleaner-headers-$label.txt"
-            local query_file="$RUNNER_TEMP/fit-cleaner-query-$label.html"
             local code=""
-            local query_code=""
 
             for attempt in $(seq 1 12); do
               code="$(curl -sS -L \
@@ -177,43 +180,28 @@ jobs:
                 -w '%{http_code}' \
                 "$url")" || code="000"
 
-              query_code="$(curl -sS -L \
-                -H 'Cache-Control: no-cache, no-store' \
-                -H 'Pragma: no-cache' \
-                -o "$query_file" \
-                -w '%{http_code}' \
-                "\${url}?verify=\${GITHUB_RUN_ID}-\${GITHUB_RUN_ATTEMPT}-\${attempt}")" || query_code="000"
-
               if [ "$code" = "200" ] && grep -Fq "$EXPECTED_FOOTER" "$file"; then
-                if [ "$query_code" = "200" ] && grep -Fq "$EXPECTED_FOOTER" "$query_file"; then
-                  echo "$label plain URL and cache-busted URL both verified: version=$APP_VERSION build=$BUILD_SHA run=$RUN_NUMBER"
-                  return 0
-                fi
+                echo "$label exact public URL verified: version=$APP_VERSION build=$BUILD_SHA run=$RUN_NUMBER"
+                return 0
               fi
 
-              echo "$label URL mismatch (plain HTTP $code, query HTTP $query_code), attempt $attempt"
+              echo "$label exact URL not current (HTTP $code), attempt $attempt"
               sleep 5
             done
 
-            echo "$label plain URL response headers:"
+            echo "$label exact URL response headers:"
             grep -Ei '^(HTTP/|date:|age:|cache-control:|etag:|via:|x-cache|server:)' "$headers" || true
-            echo "$label plain URL received footer:"
+            echo "$label exact URL received footer:"
             grep -o 'FIT Privacy Cleaner · Version[^<]*<[^>]*>[^<]*</span> · Build[^<]*<[^>]*>[^<]*</span>' "$file" || head -c 1000 "$file"
-            echo "$label cache-busted URL received footer:"
-            grep -o 'FIT Privacy Cleaner · Version[^<]*<[^>]*>[^<]*</span> · Build[^<]*<[^>]*>[^<]*</span>' "$query_file" || head -c 1000 "$query_file"
-            echo "GitHub Pages is not serving the exact public URL verified by a normal browser navigation."
+            echo "GitHub Pages is not serving the exact public URL that a normal browser navigation opens."
             return 1
           }
-
           fetch_and_check "$DE_URL" "German"
           fetch_and_check "$EN_URL" "English"
 
           VERSION_FILE="$RUNNER_TEMP/fit-cleaner-version.json"
-          curl -fsS -L \
-            -H 'Cache-Control: no-cache, no-store' \
-            -H 'Pragma: no-cache' \
-            -o "$VERSION_FILE" \
-            "${BASE_URL}/version.json?verify=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-metadata"
+          VERSION_URL="${BASE_URL}/version-${APP_VERSION}.json"
+          curl -fsS -L -D "$RUNNER_TEMP/fit-cleaner-version-headers.txt" -o "$VERSION_FILE" "$VERSION_URL"
           python3 - "$VERSION_FILE" "$APP_VERSION" "$BUILD_SHA" "$RUN_NUMBER" <<'PY'
           import json
           import sys
@@ -223,5 +211,5 @@ jobs:
           actual = {key: metadata.get(key) for key in expected}
           if actual != expected:
               raise SystemExit(f"Live version metadata mismatch: expected {expected}, received {actual}")
-          print(f"Live version.json verified: version={actual['version']} build={actual['build']} run={actual['run']}")
+          print(f"Live version metadata verified from version-$APP_VERSION.json: version={actual['version']} build={actual['build']} run={actual['run']}")
           PY
