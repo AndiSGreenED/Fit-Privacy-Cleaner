@@ -15,6 +15,7 @@ const { chromium } = require("playwright");
     assert.match(expectedBuildSha || "", /^[a-f0-9]{7}$/, "Expected build SHA was not supplied by the workflow.");
     assert.match(expectedRunNumber || "", /^\d+$/, "Expected GitHub Actions run number was not supplied by the workflow.");
     const expectedBuildLabel = expectedBuildSha + " · Run " + expectedRunNumber;
+    const expectedMetadataPath = "/Fit-Privacy-Cleaner/version-" + expectedAppVersion + ".json";
     const assertFooterBuildInfo = async () => {
       await page.waitForFunction(({ version, build }) => {
         return window.fitCleanerVersionMetadataLoaded === true &&
@@ -26,7 +27,7 @@ const { chromium } = require("playwright");
     };
     const versionMetadataRequests = [];
     page.on("request", request => {
-      if (request.url().includes("/Fit-Privacy-Cleaner/version.json")) versionMetadataRequests.push(request.url());
+      if (new URL(request.url()).pathname === expectedMetadataPath) versionMetadataRequests.push(request.url());
     });
     page.on("pageerror", error => console.error("[browser page error]", error.message));
     page.on("console", message => { if (message.type() === "error") console.error("[browser console]", message.text()); });
@@ -133,8 +134,8 @@ const { chromium } = require("playwright");
     assert.equal(await page.locator("#removeGps").isVisible(), true);
     assert.equal(await page.locator("#removeLocation").isVisible(), true);
     assert.equal(await page.locator("#analyzeButton").isDisabled(), true);
-    assert.ok(versionMetadataRequests.length >= 3, "German, English, and direct release page loads must fetch live version.json metadata.");
-    assert.ok(versionMetadataRequests.every(url => new URL(url).searchParams.has("_")), "Version metadata requests must use a unique cache busting query.");
+    assert.ok(versionMetadataRequests.length >= 3, "German, English, and direct release page loads must fetch the release specific version metadata file.");
+    assert.ok(versionMetadataRequests.every(url => new URL(url).pathname === expectedMetadataPath && new URL(url).searchParams.has("_")), "Version metadata requests must use the unique release path and cache busting query.");
     console.log("FIT Privacy Cleaner 1.2.3 browser end-to-end tests passed.");
   } catch (error) {
     if (page) {
