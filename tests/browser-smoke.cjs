@@ -15,7 +15,7 @@ const { chromium } = require("playwright");
     assert.match(expectedBuildSha || "", /^[a-f0-9]{7}$/, "Expected build SHA was not supplied by the workflow.");
     assert.match(expectedRunNumber || "", /^\d+$/, "Expected GitHub Actions run number was not supplied by the workflow.");
     const expectedBuildLabel = expectedBuildSha + " · Run " + expectedRunNumber;
-    const expectedMetadataPath = "/Fit-Privacy-Cleaner/version-" + expectedAppVersion + ".json";
+    const expectedMetadataPath = "/Fit-Privacy-Cleaner/version-" + expectedAppVersion + "-" + expectedBuildSha + ".json";
     const assertFooterBuildInfo = async () => {
       await page.waitForFunction(({ version, build }) => {
         return window.fitCleanerVersionMetadataLoaded === true &&
