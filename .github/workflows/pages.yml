@@ -164,30 +164,44 @@ jobs:
           fetch_and_check() {
             local url="$1"
             local label="$2"
-            local file="$RUNNER_TEMP/fit-cleaner-live-${label}.html"
+            local file="$RUNNER_TEMP/fit-cleaner-live-$label.html"
+            local headers="$RUNNER_TEMP/fit-cleaner-headers-$label.txt"
+            local query_file="$RUNNER_TEMP/fit-cleaner-query-$label.html"
             local code=""
+            local query_code=""
 
             for attempt in $(seq 1 12); do
               code="$(curl -sS -L \
-                -H 'Cache-Control: no-cache, no-store' \
-                -H 'Pragma: no-cache' \
+                -D "$headers" \
                 -o "$file" \
                 -w '%{http_code}' \
-                "${url}?verify=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${attempt}")" || code="000"
+                "$url")" || code="000"
+
+              query_code="$(curl -sS -L \
+                -H 'Cache-Control: no-cache, no-store' \
+                -H 'Pragma: no-cache' \
+                -o "$query_file" \
+                -w '%{http_code}' \
+                "\${url}?verify=\${GITHUB_RUN_ID}-\${GITHUB_RUN_ATTEMPT}-\${attempt}")" || query_code="000"
 
               if [ "$code" = "200" ] && grep -Fq "$EXPECTED_FOOTER" "$file"; then
-                echo "$label live page verified: version=$APP_VERSION build=$BUILD_SHA run=$RUN_NUMBER"
-                return 0
+                if [ "$query_code" = "200" ] && grep -Fq "$EXPECTED_FOOTER" "$query_file"; then
+                  echo "$label plain URL and cache-busted URL both verified: version=$APP_VERSION build=$BUILD_SHA run=$RUN_NUMBER"
+                  return 0
+                fi
               fi
 
-              echo "$label live page not current yet (HTTP $code), attempt $attempt"
+              echo "$label URL mismatch (plain HTTP $code, query HTTP $query_code), attempt $attempt"
               sleep 5
             done
 
-            echo "GitHub Pages is not serving the deployment that just passed the browser test."
-            echo "Expected: $EXPECTED_FOOTER"
-            echo "Received footer:"
+            echo "$label plain URL response headers:"
+            grep -Ei '^(HTTP/|date:|age:|cache-control:|etag:|via:|x-cache|server:)' "$headers" || true
+            echo "$label plain URL received footer:"
             grep -o 'FIT Privacy Cleaner · Version[^<]*<[^>]*>[^<]*</span> · Build[^<]*<[^>]*>[^<]*</span>' "$file" || head -c 1000 "$file"
+            echo "$label cache-busted URL received footer:"
+            grep -o 'FIT Privacy Cleaner · Version[^<]*<[^>]*>[^<]*</span> · Build[^<]*<[^>]*>[^<]*</span>' "$query_file" || head -c 1000 "$query_file"
+            echo "GitHub Pages is not serving the exact public URL verified by a normal browser navigation."
             return 1
           }
 
