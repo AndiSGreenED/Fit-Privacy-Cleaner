@@ -289,7 +289,11 @@ header{margin-bottom:28px;align-items:center}
   if (!versionElement || !buildElement) return;
 
   try {
-    const metadataUrl = new URL("/Fit-Privacy-Cleaner/version.json", window.location.origin);
+    if ("serviceWorker" in navigator) {
+      const registrations = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(registrations.map(registration => registration.update().catch(() => {})));
+    }
+    const metadataUrl = new URL("/Fit-Privacy-Cleaner/__VERSION_METADATA_FILE__", window.location.origin);
     metadataUrl.searchParams.set("_", String(Date.now()));
     const response = await fetch(metadataUrl.toString(), { cache: "no-store" });
     if (!response.ok) throw new Error("Version metadata is not available.");
