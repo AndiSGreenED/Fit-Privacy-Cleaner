@@ -68,12 +68,12 @@ jobs:
             "builtAt": "$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
           }
           EOF
-          cp artifacts/publish/wwwroot/version.json "artifacts/publish/wwwroot/version-$APP_VERSION.json"
+          cp artifacts/publish/wwwroot/version.json "artifacts/publish/wwwroot/version-$APP_VERSION-$BUILD_SHA.json"
           python3 - <<'PY'
           import json
           from pathlib import Path
           metadata = json.loads(Path("artifacts/publish/wwwroot/version.json").read_text(encoding="utf-8"))
-          versioned_metadata = json.loads(Path(f"artifacts/publish/wwwroot/version-{metadata['version']}.json").read_text(encoding="utf-8"))
+          versioned_metadata = json.loads(Path(f"artifacts/publish/wwwroot/version-{metadata['version']}-{metadata['build']}.json").read_text(encoding="utf-8"))
           assert versioned_metadata == metadata
           assert metadata["version"] == Path("VERSION").read_text(encoding="utf-8").strip()
           assert len(metadata["build"]) == 7 and metadata["run"].isdigit()
@@ -87,7 +87,7 @@ jobs:
               -e "s/__APP_VERSION__/$APP_VERSION/g" \
               -e "s/__BUILD_SHA__/$BUILD_SHA/g" \
               -e "s/__RUN_NUMBER__/$RUN_NUMBER/g" \
-              -e "s/__VERSION_METADATA_FILE__/version-$APP_VERSION.json/g" \
+              -e "s/__VERSION_METADATA_FILE__/version-$APP_VERSION-$BUILD_SHA.json/g" \
               "$PAGE"
             if grep -Eq '__APP_VERSION__|__BUILD_SHA__|__RUN_NUMBER__|__VERSION_METADATA_FILE__' "$PAGE"; then
               echo "Deployment metadata placeholder was not replaced in $PAGE"
@@ -95,7 +95,7 @@ jobs:
             fi
             grep -Fq "id=\"appVersion\">$APP_VERSION</span>" "$PAGE"
             grep -Fq "id=\"appBuild\">$BUILD_SHA · Run $RUN_NUMBER</span>" "$PAGE"
-            grep -Fq "/Fit-Privacy-Cleaner/version-$APP_VERSION.json" "$PAGE"
+            grep -Fq "/Fit-Privacy-Cleaner/version-$APP_VERSION-$BUILD_SHA.json" "$PAGE"
           done
           echo "FIT Cleaner deployment: version=$APP_VERSION build=$BUILD_SHA run=$RUN_NUMBER"
       - name: Prepare local browser test site
@@ -200,7 +200,7 @@ jobs:
           fetch_and_check "$EN_URL" "English"
 
           VERSION_FILE="$RUNNER_TEMP/fit-cleaner-version.json"
-          VERSION_URL="${BASE_URL}/version-${APP_VERSION}.json"
+          VERSION_URL="${BASE_URL}/version-${APP_VERSION}-${BUILD_SHA}.json"
           curl -fsS -L -D "$RUNNER_TEMP/fit-cleaner-version-headers.txt" -o "$VERSION_FILE" "$VERSION_URL"
           python3 - "$VERSION_FILE" "$APP_VERSION" "$BUILD_SHA" "$RUN_NUMBER" <<'PY'
           import json
@@ -211,5 +211,5 @@ jobs:
           actual = {key: metadata.get(key) for key in expected}
           if actual != expected:
               raise SystemExit(f"Live version metadata mismatch: expected {expected}, received {actual}")
-          print(f"Live version metadata verified from version-$APP_VERSION.json: version={actual['version']} build={actual['build']} run={actual['run']}")
+          print(f"Live version metadata verified from version-$APP_VERSION-$BUILD_SHA.json: version={actual['version']} build={actual['build']} run={actual['run']}")
           PY
