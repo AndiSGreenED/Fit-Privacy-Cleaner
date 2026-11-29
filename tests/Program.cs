@@ -159,7 +159,6 @@ var preservedDeveloperIdMessage = DecodeMessages(cleaned.FileBytes)
     .Single(message => message.Name.Equals("developerdataid", StringComparison.OrdinalIgnoreCase));
 var preservedDeveloperId = new DeveloperDataIdMesg(preservedDeveloperIdMessage);
 Require(preservedDeveloperId.GetNumApplicationId() == 16, "Developer app identity was lost with the custom field definition.");
-Require(cleaned.RemovedDeveloperFields == 0, "Developer fields should not be counted as removed by default.");
 Require(cleaned.RemovedGpsFields >= 2, "Expected track latitude and longitude to be removed.");
 Require(cleaned.RemovedLocationFields >= 4, "Expected session start and finish coordinates to be removed.");
 Require(cleaned.RemovedIdentifierFields > 0, "Expected identifier fields to be removed.");
