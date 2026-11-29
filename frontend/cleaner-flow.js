@@ -22,7 +22,6 @@ const privacySelection = document.getElementById("privacySelection");
 const privacyOptionsEmpty = document.getElementById("privacyOptionsEmpty");
 const completionPanel = document.getElementById("completionPanel");
 const completionMessage = document.getElementById("completionMessage");
-const downloadAfterSendButton = document.getElementById("downloadAfterSendButton");
 const statsElement = document.getElementById("stats");
 const checksElement = document.getElementById("checks");
 const runtimeStatusElement = document.getElementById("runtimeStatus");
@@ -140,7 +139,6 @@ function resetAnalysis() {
   if (privacyOptionsEmpty) privacyOptionsEmpty.hidden = true;
   cleanButton.disabled = true;
   downloadButton.disabled = true;
-  if (downloadAfterSendButton) downloadAfterSendButton.disabled = true;
   donateForm.reset();
   sendFitButton.disabled = true;
   sendStatus.textContent = "";
@@ -160,7 +158,6 @@ function handlePrivacyOptionChange() {
   cleanedPanel.hidden = true;
   if (completionPanel) completionPanel.hidden = true;
   downloadButton.disabled = true;
-  if (downloadAfterSendButton) downloadAfterSendButton.disabled = true;
   cleanButton.disabled = false;
   donateForm.reset();
   sendFitButton.disabled = true;
@@ -413,8 +410,6 @@ analyzeButton.addEventListener("click", async function() {
 });
 cleanButton.addEventListener("click", cleanSelectedFile);
 downloadButton.addEventListener("click", downloadCleanedFile);
-if (downloadAfterSendButton) downloadAfterSendButton.addEventListener("click", downloadCleanedFile);
-document.getElementById("jumpToSendButton").addEventListener("click", function() {
   scrollToSection(contributePanel);
   document.getElementById("donateSport").focus({preventScroll:true});
 });
@@ -448,9 +443,8 @@ donateForm.addEventListener("submit", async function(event) {
     sendStatus.textContent = T.uploadSuccess;
     sendStatus.className = "status success";
     sendStatus.setAttribute("data-submission-id",result.id||"");
-    if (completionPanel && completionMessage && downloadAfterSendButton) {
+    if (completionPanel && completionMessage) {
       completionMessage.textContent = T.uploadSuccess;
-      downloadAfterSendButton.disabled = !cleanedBlob;
       privacySection.hidden = true;
       document.getElementById("uploadSection").hidden = true;
       results.classList.remove("visible");

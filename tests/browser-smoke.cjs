@@ -40,6 +40,10 @@ const { chromium } = require("playwright");
     assert.match(await page.locator("#runtimeStatus").textContent(), /FIT Prozessor bereit/);
     await assertFooterBuildInfo();
     assert.equal(await page.locator("#privacySelection").isVisible(), false, "Removal options must stay hidden until analysis is complete.");
+    assert.equal(await page.locator("#downloadButton").count(), 1);
+    assert.equal(await page.locator("#sendFitButton").count(), 1);
+    assert.equal(await page.locator("#downloadButton").isVisible(), false);
+    assert.equal(await page.locator("#sendFitButton").isVisible(), false);
     assert.equal(await page.locator("#removeGps").isVisible(), false);
     assert.equal(await page.locator("#removeLocation").isVisible(), false);
 
@@ -106,6 +110,12 @@ const { chromium } = require("playwright");
     assert.match(await page.locator("#cleanedDetails").textContent(), /GPS track point coordinates removed/);
     assert.match(await page.locator("#cleanedDetails").textContent(), /Start and finish location coordinates removed/);
     assert.equal(await page.locator("#downloadButton").isEnabled(), true);
+    assert.equal(await page.locator("#downloadButton").count(), 1, "There must be only one download button.");
+    assert.equal(await page.locator("#sendFitButton").count(), 1, "There must be only one send button.");
+    assert.equal(await page.locator("#jumpToSendButton").count(), 0, "The duplicate send navigation button must be removed.");
+    assert.equal(await page.locator("#downloadAfterSendButton").count(), 0, "The duplicate post submission download button must be removed.");
+    assert.equal(await page.locator("#downloadButton").evaluate(el => el.closest("form")?.id), "donateForm", "The download button must be at the end of the contribution form.");
+    assert.equal(await page.locator("#donateContact").evaluate(el => Boolean(el.compareDocumentPosition(document.getElementById("downloadButton")) & Node.DOCUMENT_POSITION_FOLLOWING)), true, "The download button must appear after the optional form fields.");
     assert.equal(await page.locator("#donateSport").isVisible(), true);
     assert.equal(await page.locator("#sendFitButton").isDisabled(), true);
     assert.equal(await page.locator("#donateConsent").count(), 0, "The separate consent checkbox should be removed.");
@@ -130,14 +140,10 @@ const { chromium } = require("playwright");
     assert.match(await page.locator("#completionMessage").textContent(), /sent to SurfsApp development/);
     assert.equal(await page.locator("#completionPanel").isVisible(), true);
     assert.equal(await page.locator("#results").evaluate(element => element.classList.contains("visible")), false);
-    assert.equal(await page.locator("#downloadAfterSendButton").isEnabled(), true);
+    assert.equal(await page.locator("#downloadAfterSendButton").count(), 0, "No second download button should appear after submission.");
     assert.equal(await page.locator("#backHomeLink").getAttribute("href"), "/Fit-Privacy-Cleaner/");
     assert.equal(await page.locator("#manualHomeLink").getAttribute("href"), "https://surfsapp.pages.dev/");
     assert.equal(await page.locator("#manualHomeLink").isVisible(), true, "The guide home link must be visible after successful submission.");
-    const afterSendDownloadPromise = page.waitForEvent("download", { timeout: 30000 });
-    await page.locator("#downloadAfterSendButton").click();
-    const afterSendDownload = await afterSendDownloadPromise;
-    assert.match(afterSendDownload.suggestedFilename(), /_anonymized\.fit$/);
     await Promise.all([
       page.waitForURL(new RegExp("release-" + expectedAppVersion + "/index\\.en\\.html$")),
       page.locator("#backHomeLink").click()
