@@ -207,19 +207,22 @@ Require(removedPrivateMetrics.RemovedHeartRateFields > 0, "Expected heart rate f
 Require(removedPrivateMetrics.RemovedPowerFields > 0, "Expected power fields to be counted.");
 Require(removedPrivateMetrics.RemovedCadenceFields > 0, "Expected cadence fields to be counted.");
 
-var removedDeveloperData = FitFileProcessor.Clean(
+var allSelectableCategories = FitFileProcessor.Clean(
     original,
     new CleanOptions(
-        RemoveGps: false,
-        RemoveDeviceAndProfileData: false,
-        RemoveDeveloperData: true));
-var removedDeveloperAnalysis = FitFileProcessor.Analyze(removedDeveloperData.FileBytes);
-Require(removedDeveloperAnalysis.DeveloperFieldCount == 0, "Custom developer fields remain after selecting their removal.");
-Require(!DecodeMessages(removedDeveloperData.FileBytes).Any(message =>
-    message.Name.Equals("developerdataid", StringComparison.OrdinalIgnoreCase) ||
-    message.Name.Equals("fielddescription", StringComparison.OrdinalIgnoreCase)),
-    "Developer field definitions remain after selecting their removal.");
-Require(removedDeveloperData.RemovedDeveloperFields == 3, "Expected all custom developer fields to be counted as removed.");
+        RemoveGps: true,
+        RemoveLocation: true,
+        RemoveDeviceAndProfileData: true,
+        RemoveHeartRate: true,
+        RemovePower: true,
+        RemoveCadence: true));
+var allSelectableAnalysis = FitFileProcessor.Analyze(allSelectableCategories.FileBytes);
+Require(!allSelectableAnalysis.HasGps, "GPS track points remain after selecting their removal.");
+Require(!allSelectableAnalysis.HasLocation, "Start and finish positions remain after selecting their removal.");
+Require(!allSelectableAnalysis.HasHeartRate, "Heart rate remains after selecting its removal.");
+Require(!allSelectableAnalysis.HasPower, "Power remains after selecting its removal.");
+Require(!allSelectableAnalysis.HasCadence, "Cadence remains after selecting its removal.");
+Require(allSelectableAnalysis.DeveloperFieldCount == 3, "Custom app fields must always remain available for analysis.");
 
 var corrupted = original.ToArray();
 corrupted[^1] ^= 0xFF;
