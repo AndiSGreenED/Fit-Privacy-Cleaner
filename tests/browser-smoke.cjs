@@ -128,7 +128,7 @@ const { chromium } = require("playwright");
     const afterSendDownloadPromise = page.waitForEvent("download", { timeout: 30000 });
     await page.locator("#downloadAfterSendButton").click();
     const afterSendDownload = await afterSendDownloadPromise;
-    assert.match(afterSendDownload.suggestedFilename(), /_anonymized\\.fit$/);
+    assert.match(afterSendDownload.suggestedFilename(), /_anonymized\.fit$/);
     await Promise.all([
       page.waitForURL(new RegExp("release-" + expectedAppVersion + "/index\\.en\\.html$")),
       page.locator("#backHomeLink").click()
