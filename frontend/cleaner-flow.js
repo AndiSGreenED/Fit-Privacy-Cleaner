@@ -410,9 +410,6 @@ analyzeButton.addEventListener("click", async function() {
 });
 cleanButton.addEventListener("click", cleanSelectedFile);
 downloadButton.addEventListener("click", downloadCleanedFile);
-  scrollToSection(contributePanel);
-  document.getElementById("donateSport").focus({preventScroll:true});
-});
 donateSportInput.addEventListener("change", updateSendButton);
 donateForm.addEventListener("submit", async function(event) {
   event.preventDefault();
