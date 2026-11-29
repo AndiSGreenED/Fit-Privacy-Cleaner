@@ -62,7 +62,7 @@ const { chromium } = require("playwright");
 
     await page.locator("#analyzeButton").click();
     await page.waitForFunction(() => document.getElementById("results")?.classList.contains("visible"), null, { timeout: 75000 });
-    assert.match(await page.locator("#analysisExplanation").textContent(), /No changes made/);
+    assert.match(await page.locator("#analysisExplanation").textContent(), /The original FIT file was only read/);
     const analysisSummary = await page.locator("#checks").textContent();
     assert.match(analysisSummary, /Included in this file/);
     assert.doesNotMatch(analysisSummary, /Not included/, "An empty missing-data section must not be shown.");
