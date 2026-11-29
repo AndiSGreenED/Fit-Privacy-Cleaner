@@ -25,7 +25,6 @@ public sealed record CleanOptions(
     bool RemoveHeartRate = false,
     bool RemovePower = false,
     bool RemoveCadence = false,
-    bool RemoveDeveloperData = false,
     bool RemoveLocation = false);
 
 public sealed record CleanResult(
@@ -37,7 +36,6 @@ public sealed record CleanResult(
     int RemovedPowerFields,
     int RemovedCadenceFields,
     int RemovedMetadataMessages,
-    int RemovedDeveloperFields,
     int OriginalMessageCount,
     int OutputMessageCount);
 
@@ -154,7 +152,6 @@ public static class FitFileProcessor
         var removedPowerFields = 0;
         var removedCadenceFields = 0;
         var removedMetadataMessages = 0;
-        var removedDeveloperFields = 0;
         var originalDeveloperFieldCount = sourceMessages.Sum(message => message.DeveloperFields.Count());
         var originalDeveloperMetadataCount = sourceMessages.Count(message =>
             DeveloperMetadataMessages.Contains(Normalize(message.Name)));
@@ -162,14 +159,7 @@ public static class FitFileProcessor
         foreach (var source in sourceMessages)
         {
             var messageName = Normalize(source.Name);
-            var isDeveloperMetadata = DeveloperMetadataMessages.Contains(messageName);
             var isDeviceOrProfileMetadata = DeviceAndProfileMessages.Contains(messageName);
-
-            if (options.RemoveDeveloperData && isDeveloperMetadata)
-            {
-                removedMetadataMessages++;
-                continue;
-            }
 
             var removeDeviceMetadataFields = options.RemoveDeviceAndProfileData && isDeviceOrProfileMetadata;
             if (removeDeviceMetadataFields)
@@ -182,19 +172,13 @@ public static class FitFileProcessor
                 LocalNum = source.LocalNum
             };
 
-            if (options.RemoveDeveloperData)
+            // App specific fields, including their definitions and decoded values,
+            // are always retained so that session metrics remain available for analysis.
+            foreach (var developerField in source.DeveloperFields)
             {
-                removedDeveloperFields += source.DeveloperFields.Count();
-            }
-            else
-            {
-                // Preserve application specific fields, including their decoded values.
-                foreach (var developerField in source.DeveloperFields)
+                if (developerField.GetNumValues() > 0)
                 {
-                    if (developerField.GetNumValues() > 0)
-                    {
-                        target.SetDeveloperField(new DeveloperField(developerField));
-                    }
+                    target.SetDeveloperField(new DeveloperField(developerField));
                 }
             }
 
@@ -228,8 +212,7 @@ public static class FitFileProcessor
 
                 var isDeveloperApplicationId =
                     messageName == "developerdataid" &&
-                    Normalize(field.Name) == "applicationid" &&
-                    !options.RemoveDeveloperData;
+                    Normalize(field.Name) == "applicationid";
 
                 if (options.RemoveDeviceAndProfileData &&
                     IsIdentifierField(field.Name) &&
@@ -286,24 +269,14 @@ public static class FitFileProcessor
             throw new FitFileException("Die Start und Zielstandorte konnten nicht vollständig entfernt werden. Es wurde keine Datei bereitgestellt.");
         }
 
-        if (options.RemoveDeveloperData &&
-            (verifiedMessages.Any(message => DeveloperMetadataMessages.Contains(Normalize(message.Name))) ||
-             verifiedMessages.Sum(message => message.DeveloperFields.Count()) > 0))
-        {
-            throw new FitFileException("Entwicklerdaten konnten nicht vollständig entfernt werden. Es wurde keine Datei bereitgestellt.");
-        }
+        var verifiedDeveloperFieldCount = verifiedMessages.Sum(message => message.DeveloperFields.Count());
+        var verifiedDeveloperMetadataCount = verifiedMessages.Count(message =>
+            DeveloperMetadataMessages.Contains(Normalize(message.Name)));
 
-        if (!options.RemoveDeveloperData)
+        if (verifiedDeveloperFieldCount != originalDeveloperFieldCount ||
+            verifiedDeveloperMetadataCount != originalDeveloperMetadataCount)
         {
-            var verifiedDeveloperFieldCount = verifiedMessages.Sum(message => message.DeveloperFields.Count());
-            var verifiedDeveloperMetadataCount = verifiedMessages.Count(message =>
-                DeveloperMetadataMessages.Contains(Normalize(message.Name)));
-
-            if (verifiedDeveloperFieldCount != originalDeveloperFieldCount ||
-                verifiedDeveloperMetadataCount != originalDeveloperMetadataCount)
-            {
-                throw new FitFileException("App und eigene Zusatzfelder konnten nicht vollständig erhalten werden. Es wurde keine Datei bereitgestellt.");
-            }
+            throw new FitFileException("App und eigene Zusatzfelder konnten nicht vollständig erhalten werden. Es wurde keine Datei bereitgestellt.");
         }
 
         if (options.RemoveDeviceAndProfileData &&
@@ -341,7 +314,6 @@ public static class FitFileProcessor
             RemovedPowerFields: removedPowerFields,
             RemovedCadenceFields: removedCadenceFields,
             RemovedMetadataMessages: removedMetadataMessages,
-            RemovedDeveloperFields: removedDeveloperFields,
             OriginalMessageCount: sourceMessages.Count,
             OutputMessageCount: verifiedMessages.Count);
     }

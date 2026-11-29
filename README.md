@@ -15,7 +15,7 @@ Die Oberfläche unterstützt Dateiauswahl, Drag and Drop, Analyse, gezielte Bere
 - Entfernen von Gerätekennungen, Seriennummern, Hersteller und Produktangaben sowie Software und Hardwareversionen.
 - Entfernen von Geräteinformationen und Benutzerprofilnachrichten.
 - Entfernen von GPS Koordinaten in allen erkannten FIT Feldern, einschließlich Track, Start und Ziel.
-- Eigene App und Entwicklerfelder einschließlich Sprungwerten und benutzerdefinierten Messwerten bleiben standardmäßig erhalten. Sie können bei Bedarf separat entfernt werden.
+- Eigene App und Entwicklerfelder einschließlich Sprungwerten und benutzerdefinierten Messwerten bleiben immer erhalten, damit sportartspezifische Auswertungen möglich bleiben.
 - Optionale Entfernung von Herzfrequenz, Leistung und Kadenz einschließlich der zugehörigen Durchschnitts und Maximalwerte.
 - Neuaufbau der FIT Datei mit dem offiziellen Garmin FIT SDK.
 - Prüfung der Eingabedatei und erneutes Einlesen der Ausgabedatei einschließlich FIT Prüfsumme.
@@ -24,7 +24,7 @@ Die Oberfläche unterstützt Dateiauswahl, Drag and Drop, Analyse, gezielte Bere
 
 ## Datenschutzoptionen
 
-Standardmäßig werden Geräte und Profildaten entfernt. GPS bleibt zunächst erhalten, damit die Aktivitätskarte nicht ungefragt verloren geht. Herzfrequenz, Leistung und Kadenz können einzeln entfernt werden. Eigene App Felder und Entwicklerdaten bleiben standardmäßig erhalten. Dazu können Sprunghöhe, Sprunganzahl, Halsenwerte und weitere app spezifische Messwerte gehören. Nur wenn **App und eigene Zusatzfelder entfernen** eingeschaltet wird, entfernt der Cleaner diese Werte und ihre Definitionen. Mit **GPS Koordinaten entfernen** werden die Koordinaten vollständig entfernt. Die Karte und die Streckenansicht sind dann nicht mehr verfügbar.
+Standardmäßig werden Geräte und Profildaten entfernt. GPS bleibt zunächst erhalten, damit die Aktivitätskarte nicht ungefragt verloren geht. Herzfrequenz, Leistung und Kadenz können einzeln entfernt werden. Eigene App Felder und Entwicklerdaten bleiben immer erhalten. Dazu können Sprunghöhe, Sprunganzahl, Halsenwerte und weitere app spezifische Messwerte gehören. Mit **GPS Koordinaten entfernen** werden die Koordinaten vollständig entfernt. Die Karte und die Streckenansicht sind dann nicht mehr verfügbar.
 
 Auch nach der Bereinigung kann eine Aktivität durch Zeitpunkt, Streckenverlauf, Leistungswerte oder andere ungewöhnliche Merkmale wiedererkennbar sein. Der Cleaner verspricht deshalb keine vollständige Anonymität. Die Originaldatei wird nicht verändert.
 
