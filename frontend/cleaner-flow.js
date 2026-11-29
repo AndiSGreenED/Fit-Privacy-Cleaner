@@ -1,4 +1,4 @@
-const T = document.documentElement.lang === "en" ? {"badExt":"Please select a file with the .fit extension.","tooLarge":"The file is larger than 50 MB.","empty":"The selected file is empty.","fileSelected":"File selected. Choose what to remove below.","runtimeStarting":"Starting WebAssembly…","runtimeReady":"FIT processor ready. Your file is processed locally in this browser.","runtimeFailed":"FIT processor not ready: ","runtimeMissing":"The Blazor runtime file did not load.","runtimeTimeout":"Timed out while starting the WebAssembly runtime after 30 seconds.","componentMissing":"The FIT processor component was not initialized.","pingFailed":"The WebAssembly runtime did not respond to the connection test.","pingInvalid":"The FIT processor connection test returned an invalid response.","noDotNet":"The .NET JavaScript interface was not initialized.","notConnected":"The FIT processor is not connected yet.","fileRead":"The selected FIT file could not be read.","filePrepare":"The FIT file could not be prepared for local analysis.","analyzing":"Reading FIT data locally…","analysisTimeout":"The FIT processor did not respond within 60 seconds.","analysisError":"Analysis failed.","analysisSuccess":"Analysis complete. No data has been changed or uploaded.","readOnlyTitle":"What this analysis means","readOnlyText":"The original FIT file was only read. No information has been removed yet, and nothing has been sent to a server.","found":"Found in your file","notFound":"Not found in your file","noPrivate":"No GPS track points, start or finish locations, device details, profile information or app specific fields were found.","gpsLabel":"GPS track points","locationLabel":"Start and finish locations","deviceLabel":"Device and profile information","gpsFound":"GPS coordinates are present in recorded track points and reveal the route.","locationFound":"Stored start and finish coordinates are present in session or lap summaries.","deviceFound":"Device information is present, such as manufacturer, model, serial number or device ID.","profileFound":"Profile or file creator information is present. It can include names and contact identifiers.","developerFound":"Custom fields from apps or accessories are present. These may contain jump values and other app specific measurements.","cleanStarting":"Cleaning the FIT file locally and verifying the result…","cleaned":"The cleaned file has been created and verified locally. Nothing has been uploaded. Choose download or voluntary submission below.","gpsRemoved":"GPS track point coordinates removed: {count} fields.","gpsNone":"No GPS track point coordinates were found to remove.","locationRemoved":"Start and finish location coordinates removed: {count} fields.","deviceRemoved":"Device and profile information removed: {count} identifier fields.","developerRemoved":"App and custom fields removed: {count} values.","developerNone":"No app or custom field values were found to remove.","metadataRemoved":"Metadata messages removed in total: {count}.","downloadError":"The cleaned FIT file is not available yet.","submissionTooLarge":"The cleaned file is larger than 2 MB and cannot be submitted. You can still download it.","uploadStarting":"Sending the cleaned FIT file…","uploadSuccess":"Thank you. The cleaned FIT file has been sent to SurfsApp development.","uploadFailure":"The cleaned FIT file could not be submitted.","cleanError":"The file could not be cleaned. No download or upload was started.","previewIntro":"The selected categories will be removed.","previewNone":"No categories are selected. All other FIT data will be kept.","developerLabel":"App and custom fields","heartRateLabel":"Heart rate","powerLabel":"Power","cadenceLabel":"Cadence","heartRateRemoved":"Heart rate data removed: {count} fields.","powerRemoved":"Power data removed: {count} fields.","cadenceRemoved":"Cadence data removed: {count} fields.","noSelectedData":"No fields from the selected categories were found to remove.","sendIntro":"The cleaned FIT file is sent to SurfsApp only when you click the send button. Name and email are optional."} : {"badExt":"Bitte eine Datei mit der Endung .fit auswählen.","tooLarge":"Die Datei ist größer als 50 MB.","empty":"Die ausgewählte Datei ist leer.","fileSelected":"Datei ausgewählt. Wähle unten, was entfernt werden soll.","runtimeStarting":"WebAssembly wird gestartet …","runtimeReady":"FIT Prozessor bereit. Deine Datei wird lokal in diesem Browser verarbeitet.","runtimeFailed":"FIT Prozessor nicht bereit: ","runtimeMissing":"Die Blazor Laufzeitdatei wurde nicht geladen.","runtimeTimeout":"Zeitüberschreitung beim Start der WebAssembly Laufzeit nach 30 Sekunden.","componentMissing":"Die FIT Prozessor Komponente wurde nicht initialisiert.","pingFailed":"Die WebAssembly Laufzeit antwortet nicht auf den Verbindungstest.","pingInvalid":"Der Verbindungstest des FIT Prozessors lieferte eine ungültige Antwort.","noDotNet":"Die .NET JavaScript Schnittstelle wurde nicht initialisiert.","notConnected":"Der FIT Prozessor ist noch nicht verbunden.","fileRead":"Die ausgewählte FIT Datei konnte nicht gelesen werden.","filePrepare":"Die FIT Datei konnte nicht für die lokale Analyse vorbereitet werden.","analyzing":"FIT Daten werden lokal eingelesen …","analysisTimeout":"Der FIT Prozessor hat nach 60 Sekunden nicht geantwortet.","analysisError":"Die Analyse ist fehlgeschlagen.","analysisSuccess":"Analyse abgeschlossen. Es wurden noch keine Daten verändert oder übertragen.","readOnlyTitle":"Was diese Analyse bedeutet","readOnlyText":"Die Originaldatei wurde nur ausgelesen. Es wurden noch keine Informationen entfernt und nichts wurde an einen Server übertragen.","found":"In deiner Datei gefunden","notFound":"In deiner Datei nicht gefunden","noPrivate":"Es wurden keine GPS Trackpunkte, Start oder Zielstandorte, Geräteangaben, Profilinformationen oder App Zusatzfelder gefunden.","gpsLabel":"GPS Streckenverlauf","locationLabel":"Start und Zielstandorte","deviceLabel":"Geräte und Profilinformationen","gpsFound":"GPS Koordinaten sind in den aufgezeichneten Trackpunkten enthalten und zeigen den Streckenverlauf.","locationFound":"Gespeicherte Start und Zielkoordinaten sind in Session oder Rundeninformationen vorhanden.","deviceFound":"Geräteinformationen sind vorhanden, zum Beispiel Hersteller, Modell, Seriennummer oder Gerätekennung.","profileFound":"Profil oder Dateierstellerinformationen sind vorhanden. Dazu können Namen und Kontaktkennungen gehören.","developerFound":"Eigene Zusatzfelder von Apps oder Zubehör sind vorhanden. Darin können Sprungwerte und weitere app spezifische Messwerte stecken.","cleanStarting":"FIT Datei wird lokal bereinigt und das Ergebnis geprüft …","cleaned":"Die bereinigte Datei wurde lokal erstellt und geprüft. Es wurde nichts hochgeladen. Du kannst jetzt herunterladen oder die Datei freiwillig einsenden.","gpsRemoved":"GPS Koordinaten aus Trackpunkten entfernt: {count} Felder.","gpsNone":"Es wurden keine GPS Koordinaten in Trackpunkten zum Entfernen gefunden.","locationRemoved":"Start und Zielstandorte entfernt: {count} Koordinatenfelder.","deviceRemoved":"Geräte und Profilinformationen entfernt: {count} Kennungsfelder.","developerRemoved":"App und eigene Zusatzfelder entfernt: {count} Werte.","developerNone":"Es wurden keine App oder Zusatzfeldwerte zum Entfernen gefunden.","metadataRemoved":"Metadatennachrichten insgesamt entfernt: {count}.","downloadError":"Die bereinigte FIT Datei ist noch nicht verfügbar.","submissionTooLarge":"Die bereinigte Datei ist größer als 2 MB und kann nicht eingesendet werden. Du kannst sie weiterhin herunterladen.","uploadStarting":"Bereinigte FIT Datei wird übertragen …","uploadSuccess":"Danke. Die bereinigte FIT Datei wurde an die SurfsApp Entwicklung übermittelt.","uploadFailure":"Die bereinigte FIT Datei konnte nicht übermittelt werden.","cleanError":"Die Datei konnte nicht bereinigt werden. Es wurde kein Download und kein Upload gestartet.","previewIntro":"Die ausgewählten Bereiche werden entfernt.","previewNone":"Es ist keine Kategorie ausgewählt. Alle übrigen FIT Daten bleiben erhalten.","developerLabel":"App und eigene Zusatzfelder","heartRateLabel":"Herzfrequenz","powerLabel":"Leistung","cadenceLabel":"Kadenz","heartRateRemoved":"Herzfrequenzdaten entfernt: {count} Felder.","powerRemoved":"Leistungsdaten entfernt: {count} Felder.","cadenceRemoved":"Kadenzdaten entfernt: {count} Felder.","noSelectedData":"In den ausgewählten Kategorien wurden keine Felder zum Entfernen gefunden.","sendIntro":"Die bereinigte FIT Datei wird erst übertragen, wenn du auf „Bereinigte FIT Datei senden“ klickst. Name und E Mail sind optional."};
+const T = document.documentElement.lang === "en" ? {"badExt":"Please select a file with the .fit extension.","tooLarge":"The file is larger than 50 MB.","empty":"The selected file is empty.","fileSelected":"File selected. Click Analyse file to continue.","runtimeStarting":"Starting WebAssembly…","runtimeReady":"FIT processor ready. Your file is processed locally in this browser.","runtimeFailed":"FIT processor not ready: ","runtimeMissing":"The Blazor runtime file did not load.","runtimeTimeout":"Timed out while starting the WebAssembly runtime after 30 seconds.","componentMissing":"The FIT processor component was not initialized.","pingFailed":"The WebAssembly runtime did not respond to the connection test.","pingInvalid":"The FIT processor connection test returned an invalid response.","noDotNet":"The .NET JavaScript interface was not initialized.","notConnected":"The FIT processor is not connected yet.","fileRead":"The selected FIT file could not be read.","filePrepare":"The FIT file could not be prepared for local analysis.","analyzing":"Reading FIT data locally…","analysisTimeout":"The FIT processor did not respond within 60 seconds.","analysisError":"Analysis failed.","analysisSuccess":"Analysis complete. No data has been changed or uploaded.","readOnlyTitle":"What this analysis means","readOnlyText":"The original FIT file was only read. No information has been removed yet, and nothing has been sent to a server.","found":"Found in your file","notFound":"Not found in your file","noPrivate":"No GPS track points, start or finish locations, device details, profile information or app specific fields were found.","gpsLabel":"GPS track points","locationLabel":"Start and finish locations","deviceLabel":"Device and profile information","gpsFound":"GPS coordinates are present in recorded track points and reveal the route.","locationFound":"Stored start and finish coordinates are present in session or lap summaries.","deviceFound":"Device information is present, such as manufacturer, model, serial number or device ID.","profileFound":"Profile or file creator information is present. It can include names and contact identifiers.","developerFound":"Custom fields from apps or accessories are present. These may contain jump values and other app specific measurements.","cleanStarting":"Cleaning the FIT file locally and verifying the result…","cleaned":"The cleaned file has been created and verified locally. Nothing has been uploaded. Choose download or voluntary submission below.","gpsRemoved":"GPS track point coordinates removed: {count} fields.","gpsNone":"No GPS track point coordinates were found to remove.","locationRemoved":"Start and finish location coordinates removed: {count} fields.","deviceRemoved":"Device and profile information removed: {count} identifier fields.","developerRemoved":"App and custom fields removed: {count} values.","developerNone":"No app or custom field values were found to remove.","metadataRemoved":"Metadata messages removed in total: {count}.","downloadError":"The cleaned FIT file is not available yet.","submissionTooLarge":"The cleaned file is larger than 2 MB and cannot be submitted. You can still download it.","uploadStarting":"Sending the cleaned FIT file…","uploadSuccess":"Thank you. The cleaned FIT file has been sent to SurfsApp development.","uploadFailure":"The cleaned FIT file could not be submitted.","cleanError":"The file could not be cleaned. No download or upload was started.","previewIntro":"The selected categories will be removed.","previewNone":"No categories are selected. All other FIT data will be kept.","developerLabel":"App and custom fields","heartRateLabel":"Heart rate","powerLabel":"Power","cadenceLabel":"Cadence","heartRateRemoved":"Heart rate data removed: {count} fields.","powerRemoved":"Power data removed: {count} fields.","cadenceRemoved":"Cadence data removed: {count} fields.","noSelectedData":"No fields from the selected categories were found to remove.","sendIntro":"The cleaned FIT file is sent to SurfsApp only when you click the send button. Name and email are optional."} : {"badExt":"Bitte eine Datei mit der Endung .fit auswählen.","tooLarge":"Die Datei ist größer als 50 MB.","empty":"Die ausgewählte Datei ist leer.","fileSelected":"Datei ausgewählt. Klicke auf „Datei analysieren“, um fortzufahren.","runtimeStarting":"WebAssembly wird gestartet …","runtimeReady":"FIT Prozessor bereit. Deine Datei wird lokal in diesem Browser verarbeitet.","runtimeFailed":"FIT Prozessor nicht bereit: ","runtimeMissing":"Die Blazor Laufzeitdatei wurde nicht geladen.","runtimeTimeout":"Zeitüberschreitung beim Start der WebAssembly Laufzeit nach 30 Sekunden.","componentMissing":"Die FIT Prozessor Komponente wurde nicht initialisiert.","pingFailed":"Die WebAssembly Laufzeit antwortet nicht auf den Verbindungstest.","pingInvalid":"Der Verbindungstest des FIT Prozessors lieferte eine ungültige Antwort.","noDotNet":"Die .NET JavaScript Schnittstelle wurde nicht initialisiert.","notConnected":"Der FIT Prozessor ist noch nicht verbunden.","fileRead":"Die ausgewählte FIT Datei konnte nicht gelesen werden.","filePrepare":"Die FIT Datei konnte nicht für die lokale Analyse vorbereitet werden.","analyzing":"FIT Daten werden lokal eingelesen …","analysisTimeout":"Der FIT Prozessor hat nach 60 Sekunden nicht geantwortet.","analysisError":"Die Analyse ist fehlgeschlagen.","analysisSuccess":"Analyse abgeschlossen. Es wurden noch keine Daten verändert oder übertragen.","readOnlyTitle":"Was diese Analyse bedeutet","readOnlyText":"Die Originaldatei wurde nur ausgelesen. Es wurden noch keine Informationen entfernt und nichts wurde an einen Server übertragen.","found":"In deiner Datei gefunden","notFound":"In deiner Datei nicht gefunden","noPrivate":"Es wurden keine GPS Trackpunkte, Start oder Zielstandorte, Geräteangaben, Profilinformationen oder App Zusatzfelder gefunden.","gpsLabel":"GPS Streckenverlauf","locationLabel":"Start und Zielstandorte","deviceLabel":"Geräte und Profilinformationen","gpsFound":"GPS Koordinaten sind in den aufgezeichneten Trackpunkten enthalten und zeigen den Streckenverlauf.","locationFound":"Gespeicherte Start und Zielkoordinaten sind in Session oder Rundeninformationen vorhanden.","deviceFound":"Geräteinformationen sind vorhanden, zum Beispiel Hersteller, Modell, Seriennummer oder Gerätekennung.","profileFound":"Profil oder Dateierstellerinformationen sind vorhanden. Dazu können Namen und Kontaktkennungen gehören.","developerFound":"Eigene Zusatzfelder von Apps oder Zubehör sind vorhanden. Darin können Sprungwerte und weitere app spezifische Messwerte stecken.","cleanStarting":"FIT Datei wird lokal bereinigt und das Ergebnis geprüft …","cleaned":"Die bereinigte Datei wurde lokal erstellt und geprüft. Es wurde nichts hochgeladen. Du kannst jetzt herunterladen oder die Datei freiwillig einsenden.","gpsRemoved":"GPS Koordinaten aus Trackpunkten entfernt: {count} Felder.","gpsNone":"Es wurden keine GPS Koordinaten in Trackpunkten zum Entfernen gefunden.","locationRemoved":"Start und Zielstandorte entfernt: {count} Koordinatenfelder.","deviceRemoved":"Geräte und Profilinformationen entfernt: {count} Kennungsfelder.","developerRemoved":"App und eigene Zusatzfelder entfernt: {count} Werte.","developerNone":"Es wurden keine App oder Zusatzfeldwerte zum Entfernen gefunden.","metadataRemoved":"Metadatennachrichten insgesamt entfernt: {count}.","downloadError":"Die bereinigte FIT Datei ist noch nicht verfügbar.","submissionTooLarge":"Die bereinigte Datei ist größer als 2 MB und kann nicht eingesendet werden. Du kannst sie weiterhin herunterladen.","uploadStarting":"Bereinigte FIT Datei wird übertragen …","uploadSuccess":"Danke. Die bereinigte FIT Datei wurde an die SurfsApp Entwicklung übermittelt.","uploadFailure":"Die bereinigte FIT Datei konnte nicht übermittelt werden.","cleanError":"Die Datei konnte nicht bereinigt werden. Es wurde kein Download und kein Upload gestartet.","previewIntro":"Die ausgewählten Bereiche werden entfernt.","previewNone":"Es ist keine Kategorie ausgewählt. Alle übrigen FIT Daten bleiben erhalten.","developerLabel":"App und eigene Zusatzfelder","heartRateLabel":"Herzfrequenz","powerLabel":"Leistung","cadenceLabel":"Kadenz","heartRateRemoved":"Herzfrequenzdaten entfernt: {count} Felder.","powerRemoved":"Leistungsdaten entfernt: {count} Felder.","cadenceRemoved":"Kadenzdaten entfernt: {count} Felder.","noSelectedData":"In den ausgewählten Kategorien wurden keine Felder zum Entfernen gefunden.","sendIntro":"Die bereinigte FIT Datei wird erst übertragen, wenn du auf „Bereinigte FIT Datei senden“ klickst. Name und E Mail sind optional."};
 const fileInput = document.getElementById("fileInput");
 const dropzone = document.getElementById("dropzone");
 const fileCard = document.getElementById("fileCard");
@@ -18,6 +18,11 @@ const removeCadenceInput = document.getElementById("removeCadence");
 const removeDeveloperInput = document.getElementById("removeDeveloper");
 const statusElement = document.getElementById("status");
 const results = document.getElementById("results");
+const privacySelection = document.getElementById("privacySelection");
+const privacyOptionsEmpty = document.getElementById("privacyOptionsEmpty");
+const completionPanel = document.getElementById("completionPanel");
+const completionMessage = document.getElementById("completionMessage");
+const downloadAfterSendButton = document.getElementById("downloadAfterSendButton");
 const statsElement = document.getElementById("stats");
 const checksElement = document.getElementById("checks");
 const runtimeStatusElement = document.getElementById("runtimeStatus");
@@ -39,6 +44,7 @@ let selectedFile = null;
 let analysisComplete = false;
 let cleanedBlob = null;
 let cleanedFileName = "";
+let submissionComplete = false;
 let runtimeAvailable = false;
 let runtimeError = null;
 const fitRuntimeReady = startFitRuntime();
@@ -66,13 +72,17 @@ function shortErrorMessage(error) {
 }
 function updatePrivacyPreview() {
   const selected = [];
-  if (removeDeviceInput.checked) selected.push(T.deviceLabel);
-  if (removeGpsInput.checked) selected.push(T.gpsLabel);
-  if (removeLocationInput && removeLocationInput.checked) selected.push(T.locationLabel);
-  if (removeHeartRateInput.checked) selected.push(T.heartRateLabel);
-  if (removePowerInput.checked) selected.push(T.powerLabel);
-  if (removeCadenceInput.checked) selected.push(T.cadenceLabel);
-  if (removeDeveloperInput.checked) selected.push(T.developerLabel);
+  function available(id) {
+    const option = document.getElementById(id);
+    return !option || !option.hidden;
+  }
+  if (available("optionDevice") && removeDeviceInput.checked) selected.push(T.deviceLabel);
+  if (available("optionGps") && removeGpsInput.checked) selected.push(T.gpsLabel);
+  if (available("optionLocation") && removeLocationInput.checked) selected.push(T.locationLabel);
+  if (available("optionHeartRate") && removeHeartRateInput.checked) selected.push(T.heartRateLabel);
+  if (available("optionPower") && removePowerInput.checked) selected.push(T.powerLabel);
+  if (available("optionCadence") && removeCadenceInput.checked) selected.push(T.cadenceLabel);
+  if (available("optionDeveloper") && removeDeveloperInput.checked) selected.push(T.developerLabel);
   document.getElementById("privacyPreviewText").textContent = selected.length ? T.previewIntro : T.previewNone;
   document.getElementById("privacyPreviewList").innerHTML = selected.map(function(item) {
     return '<span class="preview-tag">' + item + '</span>';
@@ -119,17 +129,43 @@ async function startFitRuntime() {
 
 function resetAnalysis() {
   analysisComplete = false;
+  submissionComplete = false;
   cleanedBlob = null;
   cleanedFileName = "";
   results.classList.remove("visible");
+  if (privacySelection) privacySelection.hidden = true;
   cleanedPanel.hidden = true;
+  if (completionPanel) completionPanel.hidden = true;
+  contributePanel.hidden = false;
+  if (privacyOptionsEmpty) privacyOptionsEmpty.hidden = true;
   cleanButton.disabled = true;
   downloadButton.disabled = true;
+  if (downloadAfterSendButton) downloadAfterSendButton.disabled = true;
   donateForm.reset();
   sendFitButton.disabled = true;
   sendStatus.textContent = "";
   sendStatus.className = "status";
+  if (completionMessage) completionMessage.textContent = "";
   analyzeButton.disabled = !selectedFile || !runtimeAvailable;
+}
+function handlePrivacyOptionChange() {
+  updatePrivacyPreview();
+  if (!analysisComplete) return;
+  if (!privacySelection) {
+    resetAnalysis();
+    return;
+  }
+  cleanedBlob = null;
+  cleanedFileName = "";
+  cleanedPanel.hidden = true;
+  if (completionPanel) completionPanel.hidden = true;
+  downloadButton.disabled = true;
+  if (downloadAfterSendButton) downloadAfterSendButton.disabled = true;
+  cleanButton.disabled = false;
+  donateForm.reset();
+  sendFitButton.disabled = true;
+  sendStatus.textContent = "";
+  sendStatus.className = "status";
 }
 function selectFile(file) {
   if (!file) return;
@@ -240,6 +276,26 @@ function renderAnalysis(data) {
   document.getElementById("analysisExplanation").innerHTML =
     '<div class="analysis-message"><strong>' + T.readOnlyTitle + '</strong><p>' + T.readOnlyText + '</p></div>' +
     '<div class="analysis-grid">' + findingHtml + '</div>';
+  if (privacySelection) {
+    const availableOptions = {
+      optionDevice: Number(data.deviceInfoMessageCount || 0) > 0 || Number(data.userProfileMessageCount || 0) > 0,
+      optionGps: Boolean(data.hasGps),
+      optionLocation: Boolean(data.hasLocation),
+      optionHeartRate: Boolean(data.hasHeartRate),
+      optionPower: Boolean(data.hasPower),
+      optionCadence: Boolean(data.hasCadence),
+      optionDeveloper: Number(data.developerFieldCount || 0) > 0
+    };
+    let availableOptionCount = 0;
+    Object.keys(availableOptions).forEach(function(id) {
+      const option = document.getElementById(id);
+      option.hidden = !availableOptions[id];
+      if (availableOptions[id]) availableOptionCount++;
+    });
+    if (privacyOptionsEmpty) privacyOptionsEmpty.hidden = availableOptionCount > 0;
+    privacySelection.hidden = false;
+    updatePrivacyPreview();
+  }
   results.classList.add("visible");
   analysisComplete = true;
   cleanButton.disabled = false;
@@ -247,7 +303,7 @@ function renderAnalysis(data) {
 }
 function updateSendButton() {
   const tooLarge = cleanedBlob && cleanedBlob.size > 2 * 1024 * 1024;
-  sendFitButton.disabled = !cleanedBlob || !donateSportInput.value || tooLarge;
+  sendFitButton.disabled = !cleanedBlob || !donateSportInput.value || tooLarge || submissionComplete;
   if (tooLarge) { sendStatus.textContent = T.submissionTooLarge; sendStatus.className = "status error"; }
   else if (!sendStatus.classList.contains("success")) { sendStatus.textContent = ""; sendStatus.className = "status"; }
 }
@@ -319,11 +375,12 @@ dropzone.addEventListener("dragover", function(event) { event.preventDefault(); 
 dropzone.addEventListener("dragleave", function(event) { event.preventDefault(); dropzone.classList.remove("dragover"); });
 dropzone.addEventListener("drop", function(event) { event.preventDefault(); dropzone.classList.remove("dragover"); selectFile(event.dataTransfer.files[0]); });
 [removeDeviceInput,removeGpsInput,removeLocationInput,removeHeartRateInput,removePowerInput,removeCadenceInput,removeDeveloperInput].filter(Boolean).forEach(function(input) {
-  input.addEventListener("change", function() { updatePrivacyPreview(); if (analysisComplete) resetAnalysis(); });
+  input.addEventListener("change", handlePrivacyOptionChange);
 });
 updatePrivacyPreview();
 analyzeButton.addEventListener("click", async function() {
   if (!selectedFile || analyzeButton.disabled) return;
+  resetAnalysis();
   analyzeButton.disabled = true;
   cleanButton.disabled = true;
   setStatus(T.analyzing, "");
@@ -342,6 +399,7 @@ analyzeButton.addEventListener("click", async function() {
 });
 cleanButton.addEventListener("click", cleanSelectedFile);
 downloadButton.addEventListener("click", downloadCleanedFile);
+if (downloadAfterSendButton) downloadAfterSendButton.addEventListener("click", downloadCleanedFile);
 document.getElementById("jumpToSendButton").addEventListener("click", function() {
   scrollToSection(contributePanel);
   document.getElementById("donateSport").focus({preventScroll:true});
@@ -349,7 +407,7 @@ document.getElementById("jumpToSendButton").addEventListener("click", function()
 donateSportInput.addEventListener("change", updateSendButton);
 donateForm.addEventListener("submit", async function(event) {
   event.preventDefault();
-  if (!cleanedBlob || !donateForm.reportValidity()) return;
+  if (!cleanedBlob || submissionComplete || !donateForm.reportValidity()) return;
   const name = document.getElementById("donateName").value.trim();
   const contact = document.getElementById("donateContact").value.trim();
   if (cleanedBlob.size > 2 * 1024 * 1024) {
@@ -372,9 +430,19 @@ donateForm.addEventListener("submit", async function(event) {
     const response = await fetch(FIT_SUBMISSION_API,{method:"POST",body:form});
     const result = await response.json().catch(function(){return {};});
     if(!response.ok) throw new Error(result.message||result.error||("HTTP "+response.status));
+    submissionComplete = true;
     sendStatus.textContent = T.uploadSuccess;
     sendStatus.className = "status success";
     sendStatus.setAttribute("data-submission-id",result.id||"");
+    if (completionPanel && completionMessage && downloadAfterSendButton) {
+      completionMessage.textContent = T.uploadSuccess;
+      downloadAfterSendButton.disabled = !cleanedBlob;
+      privacySection.hidden = true;
+      document.getElementById("uploadSection").hidden = true;
+      results.classList.remove("visible");
+      completionPanel.hidden = false;
+      scrollToSection(completionPanel);
+    }
   } catch(error) {
     sendStatus.textContent = T.uploadFailure + " " + shortErrorMessage(error);
     sendStatus.className = "status error";
