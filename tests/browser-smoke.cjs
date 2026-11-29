@@ -65,7 +65,7 @@ const { chromium } = require("playwright");
     assert.match(await page.locator("#analysisExplanation").textContent(), /No changes made/);
     const analysisSummary = await page.locator("#checks").textContent();
     assert.match(analysisSummary, /Included in this file/);
-    assert.match(analysisSummary, /Not included/);
+    assert.doesNotMatch(analysisSummary, /Not included/, "An empty missing-data section must not be shown.");
     assert.match(analysisSummary, /GPS track points/);
     assert.match(analysisSummary, /Start and finish locations/);
     assert.match(analysisSummary, /Heart rate/);
