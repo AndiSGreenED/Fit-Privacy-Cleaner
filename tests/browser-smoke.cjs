@@ -71,11 +71,7 @@ const { chromium } = require("playwright");
     assert.match(analysisSummary, /Heart rate/);
     assert.doesNotMatch(analysisSummary, /Found in your file|Not found in your file/);
     for (const label of ["GPS track points","Start and finish locations","Heart rate","Power","Cadence","Speed","Device information","User profile","Developer fields"]) {
-      assert.ok((analysisSummary.match(new RegExp(label.replace(/[.*+?^${}()|[\]\\]/g, "\\    assert.match(await page.locator("#analysisExplanation").textContent(), /What this analysis means/);
-    assert.match(await page.locator("#checks").textContent(), /GPS track points/);
-    assert.match(await page.locator("#checks").textContent(), /Start and finish locations/);
-    assert.match(await page.locator("#checks").textContent(), /Heart rate/);
-    assert.match(await page.locator("#analysisExplanation").textContent(), /jump values/);"), "g")) || []).length <= 1, label + " must appear no more than once in the summary.");
+      assert.ok(analysisSummary.split(label).length - 1 <= 1, label + " must appear no more than once in the summary.");
     }
     assert.doesNotMatch(await page.locator("#analysisExplanation").textContent(), /Found in your file/);
     assert.equal(await page.locator(".analysis-kept").count(), 0, "The repeated training data preservation paragraph should be gone.");
