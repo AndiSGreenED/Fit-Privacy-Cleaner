@@ -62,11 +62,22 @@ const { chromium } = require("playwright");
 
     await page.locator("#analyzeButton").click();
     await page.waitForFunction(() => document.getElementById("results")?.classList.contains("visible"), null, { timeout: 75000 });
-    assert.match(await page.locator("#analysisExplanation").textContent(), /What this analysis means/);
+    assert.match(await page.locator("#analysisExplanation").textContent(), /No changes made/);
+    const analysisSummary = await page.locator("#checks").textContent();
+    assert.match(analysisSummary, /Included in this file/);
+    assert.match(analysisSummary, /Not included/);
+    assert.match(analysisSummary, /GPS track points/);
+    assert.match(analysisSummary, /Start and finish locations/);
+    assert.match(analysisSummary, /Heart rate/);
+    assert.doesNotMatch(analysisSummary, /Found in your file|Not found in your file/);
+    for (const label of ["GPS track points","Start and finish locations","Heart rate","Power","Cadence","Speed","Device information","User profile","Developer fields"]) {
+      assert.ok((analysisSummary.match(new RegExp(label.replace(/[.*+?^${}()|[\]\\]/g, "\\    assert.match(await page.locator("#analysisExplanation").textContent(), /What this analysis means/);
     assert.match(await page.locator("#checks").textContent(), /GPS track points/);
     assert.match(await page.locator("#checks").textContent(), /Start and finish locations/);
     assert.match(await page.locator("#checks").textContent(), /Heart rate/);
-    assert.match(await page.locator("#analysisExplanation").textContent(), /jump values/);
+    assert.match(await page.locator("#analysisExplanation").textContent(), /jump values/);"), "g")) || []).length <= 1, label + " must appear no more than once in the summary.");
+    }
+    assert.doesNotMatch(await page.locator("#analysisExplanation").textContent(), /Found in your file/);
     assert.equal(await page.locator(".analysis-kept").count(), 0, "The repeated training data preservation paragraph should be gone.");
     assert.equal(await page.locator("#privacySelection").isVisible(), true);
     for (const id of ["optionGps","optionLocation","optionHeartRate","optionPower","optionCadence","optionDeveloper"]) {
