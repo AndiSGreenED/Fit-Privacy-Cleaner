@@ -203,7 +203,7 @@ header{margin-bottom:28px;align-items:center}
   
 <header>
   <div class="brand"><div class="brand-mark"><img src="SurfsApp_Symbol_1.png" alt="SurfsApp"></div><div class="brand-title"><strong>FIT PRIVACY CLEANER</strong><span>Review and clean FIT files locally</span></div></div>
-  <div class="top-tools"><div class="language-switch" role="group" aria-label="Choose language"><a href="/Fit-Privacy-Cleaner/release-1.2.3/?lang=de" onclick="localStorage.setItem('surfsapp-language','de')">DE</a><a class="active" href="/Fit-Privacy-Cleaner/release-1.2.3/index.en.html" onclick="localStorage.setItem('surfsapp-language','en')">EN</a></div><div class="local-pill">No account registration</div></div>
+  <div class="top-tools"><div class="language-switch" role="group" aria-label="Choose language"><a href="/Fit-Privacy-Cleaner/release-1.2.4/?lang=de" onclick="localStorage.setItem('surfsapp-language','de')">DE</a><a class="active" href="/Fit-Privacy-Cleaner/release-1.2.4/index.en.html" onclick="localStorage.setItem('surfsapp-language','en')">EN</a></div><div class="local-pill">No account registration</div></div>
 </header>
 <section class="hero">
   <p class="eyebrow">Your activity. Your data.</p>
@@ -243,6 +243,8 @@ header{margin-bottom:28px;align-items:center}
       </div>
       <p id="privacyOptionsEmpty" class="status" hidden>None of the selectable privacy categories were found. The FIT file can be recreated unchanged.</p>
       <div class="privacy-preview" aria-live="polite"><div><strong>These categories will be removed</strong><p id="privacyPreviewText">Your selection is summarized here.</p></div><div id="privacyPreviewList" class="preview-tags"></div></div>
+      <div class="clean-row"><div class="clean-note">“Clean file now” creates a new FIT file and checks it again. Your original file remains unchanged.</div><button id="cleanButton" class="primary" type="button" disabled>Clean file now</button></div>
+    </section>
       <section id="cleanedPanel" class="cleaned-panel" hidden>
       <div class="cleaned-heading"><span class="success-mark">✓</span><strong>Cleaning complete</strong></div>
       <p id="cleanSummaryText" class="cleaned-intro">The cleaned FIT file was created locally. Nothing has been sent.</p>

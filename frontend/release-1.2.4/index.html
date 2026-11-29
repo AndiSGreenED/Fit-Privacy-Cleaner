@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="/Fit-Privacy-Cleaner/">
 <meta name="theme-color" content="#08111f">
-<script>(function(){let lang=new URLSearchParams(location.search).get("lang");try{if(lang!=="de"&&lang!=="en")lang=localStorage.getItem("surfsapp-language");if(lang!=="de"&&lang!=="en")lang=(navigator.language||"").toLowerCase().startsWith("en")?"en":"de";if(lang==="en"){location.replace("/Fit-Privacy-Cleaner/release-1.2.3/index.en.html"+location.search+location.hash);return;}localStorage.setItem("surfsapp-language","de");}catch(e){}})();</script>
+<script>(function(){let lang=new URLSearchParams(location.search).get("lang");try{if(lang!=="de"&&lang!=="en")lang=localStorage.getItem("surfsapp-language");if(lang!=="de"&&lang!=="en")lang=(navigator.language||"").toLowerCase().startsWith("en")?"en":"de";if(lang==="en"){location.replace("/Fit-Privacy-Cleaner/release-1.2.4/index.en.html"+location.search+location.hash);return;}localStorage.setItem("surfsapp-language","de");}catch(e){}})();</script>
 <meta name="description" content="Garmin FIT Dateien analysieren und persönliche Daten gezielt entfernen.">
 <title>FIT Privacy Cleaner</title>
 <style>
@@ -209,8 +209,8 @@ header{margin-bottom:28px;align-items:center}
   </div>
   <div class="top-tools">
     <div class="language-switch" role="group" aria-label="Sprache wählen">
-      <a class="active" href="/Fit-Privacy-Cleaner/release-1.2.3/?lang=de" onclick="localStorage.setItem('surfsapp-language','de')">DE</a>
-      <a href="/Fit-Privacy-Cleaner/release-1.2.3/index.en.html" onclick="localStorage.setItem('surfsapp-language','en')">EN</a>
+      <a class="active" href="/Fit-Privacy-Cleaner/release-1.2.4/?lang=de" onclick="localStorage.setItem('surfsapp-language','de')">DE</a>
+      <a href="/Fit-Privacy-Cleaner/release-1.2.4/index.en.html" onclick="localStorage.setItem('surfsapp-language','en')">EN</a>
     </div>
     <div class="local-pill">Keine Kontoregistrierung</div>
   </div>
@@ -259,6 +259,8 @@ header{margin-bottom:28px;align-items:center}
       </div>
       <p id="privacyOptionsEmpty" class="status" hidden>Es wurden keine der hier auswählbaren Privacy Kategorien gefunden. Die FIT Datei kann unverändert neu erstellt werden.</p>
       <div class="privacy-preview" aria-live="polite"><div><strong>Diese Bereiche werden entfernt</strong><p id="privacyPreviewText">Deine Auswahl wird hier zusammengefasst.</p></div><div id="privacyPreviewList" class="preview-tags"></div></div>
+      <div class="clean-row"><div class="clean-note">Mit „Jetzt bereinigen“ wird eine neue FIT Datei erstellt und anschließend erneut geprüft. Deine Originaldatei bleibt unverändert.</div><button id="cleanButton" class="primary" type="button" disabled>Jetzt bereinigen</button></div>
+    </section>
       <section id="cleanedPanel" class="cleaned-panel" hidden>
       <div class="cleaned-heading"><span class="success-mark">✓</span><strong>Bereinigung abgeschlossen</strong></div>
       <p id="cleanSummaryText" class="cleaned-intro">Die bereinigte FIT Datei wurde lokal erstellt. Es wurde noch nichts übermittelt.</p>
