@@ -132,6 +132,8 @@ const { chromium } = require("playwright");
     assert.equal(await page.locator("#results").evaluate(element => element.classList.contains("visible")), false);
     assert.equal(await page.locator("#downloadAfterSendButton").isEnabled(), true);
     assert.equal(await page.locator("#backHomeLink").getAttribute("href"), "/Fit-Privacy-Cleaner/");
+    assert.equal(await page.locator("#manualHomeLink").getAttribute("href"), "https://surfsapp.pages.dev/");
+    assert.equal(await page.locator("#manualHomeLink").isVisible(), true, "The guide home link must be visible after successful submission.");
     const afterSendDownloadPromise = page.waitForEvent("download", { timeout: 30000 });
     await page.locator("#downloadAfterSendButton").click();
     const afterSendDownload = await afterSendDownloadPromise;
