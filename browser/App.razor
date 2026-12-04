@@ -20,6 +20,7 @@
         int RemovedPowerFields,
         int RemovedCadenceFields,
         int RemovedMetadataMessages,
+        int RemovedDeveloperFields,
         int OriginalMessageCount,
         int OutputMessageCount);
 
@@ -42,25 +43,51 @@
     }
 
     [JSInvokable]
-    public string CleanV3(
+    public string Clean(
+        string fileBase64,
+        bool removeGps,
+        bool removeDeviceAndProfileData,
+        bool removeHeartRate,
+        bool removePower,
+        bool removeCadence,
+        bool removeDeveloperData) =>
+        CleanInternal(fileBase64, removeGps, removeGps, removeDeviceAndProfileData,
+            removeHeartRate, removePower, removeCadence, removeDeveloperData);
+
+    [JSInvokable]
+    public string CleanV2(
         string fileBase64,
         bool removeGps,
         bool removeLocation,
         bool removeDeviceAndProfileData,
         bool removeHeartRate,
         bool removePower,
-        bool removeCadence)
+        bool removeCadence,
+        bool removeDeveloperData) =>
+        CleanInternal(fileBase64, removeGps, removeLocation, removeDeviceAndProfileData,
+            removeHeartRate, removePower, removeCadence, removeDeveloperData);
+
+    private string CleanInternal(
+        string fileBase64,
+        bool removeGps,
+        bool removeLocation,
+        bool removeDeviceAndProfileData,
+        bool removeHeartRate,
+        bool removePower,
+        bool removeCadence,
+        bool removeDeveloperData)
     {
         var bytes = Convert.FromBase64String(fileBase64);
         var result = FitFileProcessor.Clean(
             bytes,
             new CleanOptions(
                 RemoveGps: removeGps,
-                RemoveLocation: removeLocation,
                 RemoveDeviceAndProfileData: removeDeviceAndProfileData,
                 RemoveHeartRate: removeHeartRate,
                 RemovePower: removePower,
-                RemoveCadence: removeCadence));
+                RemoveCadence: removeCadence,
+                RemoveDeveloperData: removeDeveloperData,
+                RemoveLocation: removeLocation));
 
         return JsonSerializer.Serialize(new CleanResponse(
             FileBase64: Convert.ToBase64String(result.FileBytes),
@@ -71,6 +98,7 @@
             RemovedPowerFields: result.RemovedPowerFields,
             RemovedCadenceFields: result.RemovedCadenceFields,
             RemovedMetadataMessages: result.RemovedMetadataMessages,
+            RemovedDeveloperFields: result.RemovedDeveloperFields,
             OriginalMessageCount: result.OriginalMessageCount,
             OutputMessageCount: result.OutputMessageCount), JsonOptions);
     }

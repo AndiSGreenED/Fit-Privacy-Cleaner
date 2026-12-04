@@ -8,7 +8,7 @@ Einmalig in den Repository Einstellungen unter **Settings → Pages** als Quelle
 
 Die Website lautet:
 
-https://andisgreened.github.io/Fit-Privacy-Cleaner/
+https://andisgreened.github.io/Fit-Privacy-Cleaner/release-1.2.3/?lang=de&release=1.2.3
 
 Nach jeder Änderung an `frontend`, `browser` oder `backend/FitFileProcessor.cs` baut GitHub Actions den Browser Prozessor und veröffentlicht die Website automatisch.
 

@@ -6,8 +6,11 @@
 <title>FIT Privacy Cleaner</title>
 <script>
 (function () {
+  const params = new URLSearchParams(location.search);
   try { localStorage.setItem("surfsapp-language", "en"); } catch (_) {}
-  location.replace("/Fit-Privacy-Cleaner/release-1.2.8/index.en.html" + location.search + location.hash);
+  params.set("lang", "en");
+  params.set("release", "1.2.3");
+  location.replace("/Fit-Privacy-Cleaner/release-1.2.3/index.en.html?" + params.toString() + location.hash);
 })();
 </script>
 </head>

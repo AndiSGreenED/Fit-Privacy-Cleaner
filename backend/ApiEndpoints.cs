@@ -46,7 +46,8 @@ public static class ApiEndpoints
             RemoveDeviceAndProfileData: ParseBoolean(form["removeDeviceAndProfileData"], defaultValue: true),
             RemoveHeartRate: ParseBoolean(form["removeHeartRate"], defaultValue: false),
             RemovePower: ParseBoolean(form["removePower"], defaultValue: false),
-            RemoveCadence: ParseBoolean(form["removeCadence"], defaultValue: false));
+            RemoveCadence: ParseBoolean(form["removeCadence"], defaultValue: false),
+            RemoveDeveloperData: ParseBoolean(form["removeDeveloperData"], defaultValue: false));
 
         try
         {
@@ -61,6 +62,7 @@ public static class ApiEndpoints
             request.HttpContext.Response.Headers["X-Removed-Power-Fields"] = result.RemovedPowerFields.ToString();
             request.HttpContext.Response.Headers["X-Removed-Cadence-Fields"] = result.RemovedCadenceFields.ToString();
             request.HttpContext.Response.Headers["X-Removed-Metadata-Messages"] = result.RemovedMetadataMessages.ToString();
+            request.HttpContext.Response.Headers["X-Removed-Developer-Fields"] = result.RemovedDeveloperFields.ToString();
 
             return Results.File(
                 result.FileBytes,
