@@ -80,10 +80,11 @@ const { chromium } = require("playwright");
     assert.doesNotMatch(await page.locator("#analysisExplanation").textContent(), /Found in your file/);
     assert.equal(await page.locator(".analysis-kept").count(), 0, "The repeated training data preservation paragraph should be gone.");
     assert.equal(await page.locator("#privacySelection").isVisible(), true);
-    for (const id of ["optionGps","optionLocation","optionHeartRate","optionPower","optionCadence","optionDeveloper"]) {
+    for (const id of ["optionGps","optionLocation","optionHeartRate","optionPower","optionCadence"]) {
       assert.equal(await page.locator("#" + id).isVisible(), true, id + " was present in the fixture but has no removal option.");
     }
-    assert.equal(await page.locator("#removeDeveloper").isChecked(), false, "Custom app fields must be preserved by default.");
+    assert.equal(await page.locator("#optionDeveloper").count(), 0, "Custom app fields must not be offered as a removable category.");
+    assert.equal(await page.locator("#removeDeveloper").count(), 0, "There must be no control to remove custom app fields.");
     await page.locator("#removeGps").check();
     assert.match(await page.locator("#privacyPreviewList").textContent(), /GPS track points/);
     assert.doesNotMatch(await page.locator("#privacyPreviewList").textContent(), /Start and finish locations/);
@@ -92,9 +93,6 @@ const { chromium } = require("playwright");
     assert.match(await page.locator("#privacyPreviewList").textContent(), /Start and finish locations/);
     assert.doesNotMatch(await page.locator("#privacyPreviewList").textContent(), /GPS track points/);
     await page.locator("#removeLocation").uncheck();
-    await page.locator("#removeDeveloper").check();
-    assert.match(await page.locator("#privacyPreviewList").textContent(), /App and custom fields/);
-    await page.locator("#removeDeveloper").uncheck();
     for (const id of ["removeGps","removeLocation","removeHeartRate","removePower","removeCadence"]) await page.locator("#" + id).check();
     assert.match(await page.locator("#privacyPreviewList").textContent(), /GPS track points/);
     assert.match(await page.locator("#privacyPreviewList").textContent(), /Start and finish locations/);

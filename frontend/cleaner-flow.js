@@ -73,7 +73,7 @@ function updatePrivacyPreview() {
   const selected = [];
   function available(id) {
     const option = document.getElementById(id);
-    return !option || !option.hidden;
+    return Boolean(option && !option.hidden);
   }
   if (available("optionDevice") && removeDeviceInput.checked) selected.push(T.deviceLabel);
   if (available("optionGps") && removeGpsInput.checked) selected.push(T.gpsLabel);
@@ -81,7 +81,7 @@ function updatePrivacyPreview() {
   if (available("optionHeartRate") && removeHeartRateInput.checked) selected.push(T.heartRateLabel);
   if (available("optionPower") && removePowerInput.checked) selected.push(T.powerLabel);
   if (available("optionCadence") && removeCadenceInput.checked) selected.push(T.cadenceLabel);
-  if (available("optionDeveloper") && removeDeveloperInput.checked) selected.push(T.developerLabel);
+  if (available("optionDeveloper") && removeDeveloperInput && removeDeveloperInput.checked) selected.push(T.developerLabel);
   document.getElementById("privacyPreviewText").textContent = selected.length ? T.previewIntro : T.previewNone;
   document.getElementById("privacyPreviewList").innerHTML = selected.map(function(item) {
     return '<span class="preview-tag">' + item + '</span>';
@@ -222,7 +222,7 @@ async function sendFile(includeOptions) {
     removeHeartRateInput.checked,
     removePowerInput.checked,
     removeCadenceInput.checked,
-    removeDeveloperInput.checked
+    Boolean(removeDeveloperInput && removeDeveloperInput.checked)
   ] : [
     base64,
     removeGpsInput.checked,
@@ -230,7 +230,7 @@ async function sendFile(includeOptions) {
     removeHeartRateInput.checked,
     removePowerInput.checked,
     removeCadenceInput.checked,
-    removeDeveloperInput.checked
+    Boolean(removeDeveloperInput && removeDeveloperInput.checked)
   ];
   const json = await invokeDotNet(cleanMethod, cleanArguments, 60000, T.analysisTimeout);
   const result = JSON.parse(json);
@@ -300,6 +300,7 @@ function renderAnalysis(data) {
     let availableOptionCount = 0;
     Object.keys(availableOptions).forEach(function(id) {
       const option = document.getElementById(id);
+      if (!option) return;
       option.hidden = !availableOptions[id];
       if (availableOptions[id]) availableOptionCount++;
     });
@@ -326,7 +327,7 @@ function renderCleanedDetails(counts) {
   if (removeHeartRateInput.checked) items.push(T.heartRateRemoved.replace("{count}", counts.heartRate));
   if (removePowerInput.checked) items.push(T.powerRemoved.replace("{count}", counts.power));
   if (removeCadenceInput.checked) items.push(T.cadenceRemoved.replace("{count}", counts.cadence));
-  if (removeDeveloperInput.checked) items.push(counts.developer > 0 ? T.developerRemoved.replace("{count}", counts.developer) : T.developerNone);
+  if (removeDeveloperInput && removeDeveloperInput.checked) items.push(counts.developer > 0 ? T.developerRemoved.replace("{count}", counts.developer) : T.developerNone);
   if (!items.length) items.push(T.noSelectedData);
   document.getElementById("cleanedDetails").innerHTML = items.map(function(item) { return "<li>" + item + "</li>"; }).join("");
 }
