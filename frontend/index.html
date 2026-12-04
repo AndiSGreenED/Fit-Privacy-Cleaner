@@ -15,12 +15,10 @@
   } catch (_) {
     if (language !== "de" && language !== "en") language = "de";
   }
-  params.set("lang", language);
-  params.set("release", "1.2.3");
   const target = language === "en"
-    ? "/Fit-Privacy-Cleaner/release-1.2.3/index.en.html"
-    : "/Fit-Privacy-Cleaner/release-1.2.3/";
-  location.replace(target + "?" + params.toString() + location.hash);
+    ? "/Fit-Privacy-Cleaner/release-1.2.8/index.en.html"
+    : "/Fit-Privacy-Cleaner/release-1.2.8/";
+  location.replace(target + location.search + location.hash);
 })();
 </script>
 </head>

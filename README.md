@@ -4,7 +4,7 @@ Eine Webanwendung zum Prüfen und gezielten Anonymisieren von Garmin FIT Aktivit
 
 ## Website
 
-https://andisgreened.github.io/Fit-Privacy-Cleaner/release-1.2.3/?lang=de&release=1.2.3
+https://andisgreened.github.io/Fit-Privacy-Cleaner/release-1.2.8/?lang=de&release=1.2.8
 
 Die Oberfläche unterstützt Dateiauswahl, Drag and Drop, Analyse, gezielte Bereinigung und Download.
 
